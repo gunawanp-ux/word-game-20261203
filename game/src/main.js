@@ -76,6 +76,8 @@ function runGame() {
   let best = readBest();
   let accumulator = 0;
   let last = performance.now();
+  // A read-only handle for play-testing (screenshots, automation): the live round state.
+  window.__chainspell = { state, get screen() { return screen; }, get best() { return best; } };
 
   // Screen readers (and anyone watching the page's text) hear the screen changes and each result.
   function announce(message) {
@@ -122,6 +124,13 @@ function runGame() {
   }
 
   function handleActions() {
+    // Letters first, then the one-shot presses: Enter must submit the word that was just
+    // typed, not the one from the frame before it.
+    for (const char of input.takeTyped()) {
+      if (screen !== SCREEN_PLAY) break;
+      if (char === '\b') backspace(state);
+      else typeLetter(state, char);
+    }
     const actions = input.takeActions();
     if (actions & ACTION_CONFIRM && (screen === SCREEN_TITLE || screen === SCREEN_OVER)) startGame();
     else if (actions & ACTION_PAUSE && screen === SCREEN_PLAY) {
@@ -133,11 +142,6 @@ function runGame() {
     } else if (actions & ACTION_SUBMIT && screen === SCREEN_PLAY) submitWord(state, state.typed);
     else if (actions & ACTION_HINT && screen === SCREEN_PLAY) useHint(state);
     else if (actions & ACTION_SKIP && screen === SCREEN_PLAY) useSkip(state);
-    for (const char of input.takeTyped()) {
-      if (screen !== SCREEN_PLAY) break;
-      if (char === '\b') backspace(state);
-      else typeLetter(state, char);
-    }
     const tap = input.takeTap();
     if (tap) handleTap(tap);
   }

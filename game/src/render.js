@@ -16,8 +16,8 @@ const KEY_W = 52;
 const KEY_H = 52;
 const KEY_GAP = 6;
 const KEY_TOP = 516;
-const HINT = { x: 1050, y: 300, w: 170, h: 52 };
-const SKIP = { x: 1050, y: 364, w: 170, h: 52 };
+const HINT = { x: 1040, y: 300, w: 180, h: 52 };
+const SKIP = { x: 1040, y: 364, w: 180, h: 52 };
 
 export function createRenderer(canvas) {
   const ctx = canvas.getContext('2d');
@@ -166,11 +166,10 @@ export function createRenderer(canvas) {
   }
 
   function drawTyped(state) {
-    box(640, 224, 580, 116, PALETTE.panel, PALETTE.panelEdge, 12);
+    box(640, 224, 380, 116, PALETTE.panel, PALETTE.panelEdge, 12);
     text('YOUR WORD', 664, 252, 15, PALETTE.muted, 'left', 'bold');
     const shown = state.typed === '' ? '…' : state.typed;
-    text(shown, 664, 296, 40, state.typed === '' ? PALETTE.muted : PALETTE.text, 'left', 'bold');
-    if (state.hintWord) text(`hint: ${state.hintWord}`, 1000, 252, 15, PALETTE.good, 'left', 'bold');
+    text(shown, 664, 296, 36, state.typed === '' ? PALETTE.muted : PALETTE.text, 'left', 'bold');
   }
 
   function drawFlash(state) {
@@ -204,8 +203,8 @@ export function createRenderer(canvas) {
     box(0, 0, FIELD.width, FIELD.height, PALETTE.backdrop);
     text('CHAINSPELL', 640, 120, 72, PALETTE.accent, 'center', 'bold');
     text('the word-chain game where the alphabet is the board', 640, 168, 22, PALETTE.muted, 'center');
-    box(290, 210, 700, 300, PALETTE.panel, PALETTE.panelEdge, 14);
-    text('HOW TO PLAY', 640, 244, 20, PALETTE.text, 'center', 'bold');
+    box(290, 205, 700, 320, PALETTE.panel, PALETTE.panelEdge, 14);
+    text('HOW TO PLAY', 640, 238, 20, PALETTE.text, 'center', 'bold');
     const lines = [
       '1 · Type a word, press Enter. Each word must start with',
       '      the LAST letter of the word before it.',
@@ -217,7 +216,7 @@ export function createRenderer(canvas) {
       '      the next word is hard to find, so it pays.',
       '5 · 90 seconds. Streaks grow the bonus. H costs 25, S skips.',
     ];
-    lines.forEach((line, i) => text(line, 330, 282 + i * 32, 19, PALETTE.text));
+    lines.forEach((line, i) => text(line, 330, 272 + i * 26, 19, PALETTE.text));
     box(490, 560, 300, 64, PALETTE.tile, null, 12);
     text('START  (Space / click)', 640, 593, 22, PALETTE.tileText, 'center', 'bold');
     text(`Best score: ${state.best}`, 640, 660, 18, PALETTE.muted, 'center');
